@@ -452,6 +452,8 @@ h2 {
 .slide { flex: 0 0 100%; scroll-snap-align: center; padding: 2px; }
 .slide img {
   width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
   display: block;
   border-radius: 14px;
   background: #fdfbf7;
