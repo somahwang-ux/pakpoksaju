@@ -7,9 +7,9 @@
   /* 실제 발송본 PDF를 캡처한 이미지. 값이 있으면 목업 대신 그 이미지가 그 자리에 표시됩니다.
      이름·생년월일시는 이미지 자체에서 가림 처리되어 있습니다. */
   var PREVIEW_IMAGES = {
-    0: 'assets/preview-1.jpg?v=20261218',
-    1: 'assets/preview-2.jpg?v=20261218',
-    2: 'assets/preview-3.jpg?v=20261218'
+    0: 'assets/preview-1.jpg?v=20261218c',
+    1: 'assets/preview-2.jpg?v=20261218c',
+    2: 'assets/preview-3.jpg?v=20261218c'
   };
 
   /* 이미지 아래 한 줄 설명 */
@@ -23,6 +23,7 @@
     newyear: 'https://app.sajufactory.com/b/pakpok/order?p=newyear',
     premium: 'https://app.sajufactory.com/b/pakpok/order?p=premium',
     wealth: 'https://app.sajufactory.com/b/pakpok/order?p=wealth',
+    ziwei: 'https://app.sajufactory.com/b/pakpok/order?p=ziwei',
     all: 'https://app.sajufactory.com/b/pakpok'
   };
 
@@ -36,6 +37,9 @@
   var sticky = $('#sticky');
   var stickyTxt = $('#sticky-txt');
   var stickyBtn = $('#sticky-btn');
+  var dateEl = $('#f-date');
+  var dateLabel = $('#f-date-label');
+  var dateHint = $('#f-date-hint');
 
   /* 한국 표준시 기준 오늘 */
   function kstToday() {
@@ -48,23 +52,108 @@
   var today = kstToday();
   var todayIljin = S.todayIljin(today);
 
+  /* ───────── 생년월일 기준(양력·음력·음력 윤달) ───────── */
+  var CAL_LABEL = {
+    solar: '양력 생년월일',
+    lunar: '음력 생년월일',
+    'lunar-leap': '음력 생년월일 (윤달)'
+  };
+  var CAL_HINT = {
+    solar: '음력 생일이면 위에서 음력을 고르면 양력으로 바꿔 계산합니다.',
+    lunar: '1900~2050년 음력을 지원합니다. 윤달이 낀 해는 음력(윤달)을 골라 주세요.',
+    'lunar-leap': '그 해에 그 달의 윤달이 없으면 안내해 드립니다.'
+  };
+
+  function calValue() {
+    var el = form.querySelector('input[name="cal"]:checked');
+    return el ? el.value : 'solar';
+  }
+
+  function readDate() {
+    var raw = dateEl.value;
+    if (!raw) return null;
+    var p = raw.split('-');
+    var y = +p[0], m = +p[1], d = +p[2];
+    if (!y || !m || !d) return null;
+    return { y: y, m: m, d: d };
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoDate(o) { return o.y + '-' + pad2(o.m) + '-' + pad2(o.d); }
+
+  /* 음력 → 양력. 실패하면 error 코드가 들어 있는 객체를 돌려줍니다. */
+  function solarFrom(dt, cal) {
+    if (cal === 'solar') return { ok: true, y: dt.y, m: dt.m, d: dt.d };
+    if (!window.Lunar) return { ok: false, error: 'nofile' };
+    return window.Lunar.toSolar(dt.y, dt.m, dt.d, cal === 'lunar-leap');
+  }
+
+  function calError(r, dt, cal) {
+    if (r.error === 'noLeap') {
+      return dt.y + '년에는 윤' + (cal === 'lunar-leap' ? dt.m : '') + '월이 없습니다. '
+        + (r.leapMonth ? '이 해의 윤달은 윤' + r.leapMonth + '월입니다. ' : '')
+        + '평달로 다시 넣어 주세요.';
+    }
+    if (r.error === 'noDay') {
+      return '음력 ' + dt.y + '년 ' + dt.m + '월은 ' + r.days + '일까지입니다. 날짜를 다시 확인해 주세요.';
+    }
+    if (r.error === 'range') return '음력 변환은 1900년부터 2050년까지 지원합니다. 생년월일을 확인해 주세요.';
+    if (r.error === 'nofile') return '음력 변환을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.';
+    return '음력 날짜를 다시 확인해 주세요.';
+  }
+
+  function syncDateUI() {
+    var cal = calValue();
+    dateLabel.textContent = CAL_LABEL[cal] || CAL_LABEL.solar;
+    var text = CAL_HINT[cal] || CAL_HINT.solar;
+    if (cal !== 'solar') {
+      var dt = readDate();
+      if (dt) {
+        var r = solarFrom(dt, cal);
+        text = r.ok
+          ? '음력 ' + isoDate(dt) + (cal === 'lunar-leap' ? '(윤달)' : '') + ' → 양력 ' + isoDate(r) + '로 계산합니다.'
+          : calError(r, dt, cal);
+      }
+    }
+    dateHint.textContent = text;
+  }
+
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="cal"]'), function (el) {
+    el.addEventListener('change', syncDateUI);
+  });
+  dateEl.addEventListener('change', syncDateUI);
+  dateEl.addEventListener('input', syncDateUI);
+  syncDateUI();
+
   /* ───────── 폼 ───────── */
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     errEl.hidden = true;
 
-    var raw = $('#f-date').value;
-    if (!raw) {
+    var dt = readDate();
+    if (!dt) {
       return fail('생년월일을 입력해 주세요.');
     }
-    var parts = raw.split('-');
-    var y = +parts[0], m = +parts[1], d = +parts[2];
+    var y = dt.y, m = dt.m, d = dt.d;
     if (!y || !m || !d || y < 1900 || y > 2040) {
       return fail('1900년부터 2040년 사이의 생년월일을 넣어 주세요.');
     }
     var check = new Date(Date.UTC(y, m - 1, d));
     if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) {
       return fail('없는 날짜입니다. 생년월일을 다시 확인해 주세요.');
+    }
+
+    /* 음력이면 양력으로 바꿔 계산하고, 결과 카드에 두 날짜를 함께 남깁니다. */
+    var cal = calValue();
+    var conv = null;
+    if (cal !== 'solar') {
+      var r = solarFrom(dt, cal);
+      if (!r.ok) return fail(calError(r, dt, cal));
+      if (r.y > 2040) {
+        return fail('음력 ' + isoDate(dt) + '는 양력 ' + r.y + '년이라 지금은 계산할 수 없습니다. 2040년까지의 생일만 지원합니다.');
+      }
+      conv = { lunar: { y: y, m: m, d: d, isLeap: cal === 'lunar-leap' }, solar: { y: r.y, m: r.m, d: r.d } };
+      y = r.y; m = r.m; d = r.d;
     }
 
     var siIndex = parseInt($('#f-time').value, 10);
@@ -79,7 +168,7 @@
       return fail('계산 중 문제가 생겼습니다. 날짜를 다시 확인해 주세요.');
     }
 
-    render(saju, name, gender);
+    render(saju, name, gender, conv);
 
     resultEl.hidden = false;
     var top = resultEl.getBoundingClientRect().top + window.pageYOffset - 16;
@@ -99,7 +188,7 @@
   }
 
   /* ───────── 렌더 ───────── */
-  function render(sj, name, gender) {
+  function render(sj, name, gender, conv) {
     var st = C.stems[sj.dayStem];
     var mo = C.months[sj.monthBranch];
     var cb = C.combo[sj.dayStem][sj.monthBranch];
@@ -112,7 +201,11 @@
     html += '<div class="result-head">';
     html += '<h2>' + (name ? esc(name) + '님의 ' : '') + '사주 원국</h2>';
     html += '<p class="result-meta">';
-    html += '양력 ' + sj.input.y + '년 ' + sj.input.m + '월 ' + sj.input.d + '일';
+    if (conv) {
+      html += '음력 ' + isoDate(conv.lunar) + (conv.lunar.isLeap ? '(윤달)' : '') + ' → 양력 ' + isoDate(conv.solar) + ' 기준';
+    } else {
+      html += '양력 ' + sj.input.y + '년 ' + sj.input.m + '월 ' + sj.input.d + '일';
+    }
     var wd = new Date(Date.UTC(sj.input.y, sj.input.m - 1, sj.input.d)).getUTCDay();
     html += ' (' + WEEK[wd] + ')';
     html += ' · ' + (p.hour ? S.BRANCHES[p.hour.branch] + '시' : '태어난 시 모름');

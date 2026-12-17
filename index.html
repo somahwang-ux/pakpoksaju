@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="assets/style.css?v=20261218b" />
+<link rel="stylesheet" href="assets/style.css?v=20261218c" />
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -54,9 +54,18 @@
       </div>
 
       <div class="field">
-        <label for="f-date">양력 생년월일</label>
+        <span class="label">생년월일 기준</span>
+        <div class="seg seg-3" role="radiogroup" aria-label="생년월일 기준">
+          <label><input type="radio" name="cal" value="solar" checked /><span>양력</span></label>
+          <label><input type="radio" name="cal" value="lunar" /><span>음력(평달)</span></label>
+          <label><input type="radio" name="cal" value="lunar-leap" /><span>음력(윤달)</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-date" id="f-date-label">양력 생년월일</label>
         <input id="f-date" name="birth" type="date" min="1900-01-01" max="2040-12-31" required />
-        <p class="hint-line">음력 생일은 양력으로 바꿔 넣어 주세요.</p>
+        <p class="hint-line" id="f-date-hint">음력 생일이면 위에서 음력을 고르면 양력으로 바꿔 계산합니다.</p>
       </div>
 
       <div class="field">
@@ -105,65 +114,25 @@
     </div>
 
     <div class="slides" id="slides">
-      <!-- ① 재물 팩폭 (실제 발송본 assets/preview-1.jpg 로 대체됩니다. 아래 목업은 이미지가 없을 때의 대체 화면) -->
-      <div class="slide" data-slot="0">
-        <div class="mock">
-          <div class="mock-head"><span>팩폭사주 · 정밀 사주 분석지</span><span>p.12</span></div>
-          <p class="mock-part">PART 2</p>
-          <h3 class="mock-title">평생 운의 흐름과 영역별 순위</h3>
-          <p class="mock-lead">같은 사주라도 영역마다 힘이 붙는 때가 다릅니다. 이 사주는 <b>일과 재물</b>이 먼저 열리고, <b>인연</b>은 늦게 안정되는 쪽입니다.</p>
-          <table class="rank">
-            <tr><th>일·직업</th><td class="bar"><i style="width:88%"></i></td><td class="num">2위</td></tr>
-            <tr><th>재물</th><td class="bar"><i style="width:76%"></i></td><td class="num">3위</td></tr>
-            <tr><th>건강</th><td class="bar"><i style="width:58%"></i></td><td class="num">4위</td></tr>
-            <tr><th>인연</th><td class="bar"><i style="width:44%"></i></td><td class="num">5위</td></tr>
-            <tr><th>자녀·가족</th><td class="bar"><i style="width:92%"></i></td><td class="num">1위</td></tr>
-          </table>
-          <p class="mock-note">20대 후반과 40대 초반이 가장 크게 열린 구간입니다. 이 두 구간에서 무엇을 시작했는지가 뒤의 20년을 갈랐습니다.</p>
-          <div class="mock-foot">1 / 3</div>
-        </div>
-      </div>
-
-      <!-- ② 열두 달 한눈에 -->
-      <div class="slide" data-slot="1">
-        <div class="mock">
-          <div class="mock-head"><span>팩폭사주 · 정밀 사주 분석지</span><span>p.48</span></div>
-          <p class="mock-part">PART 5</p>
-          <h3 class="mock-title">재물·직업 팩폭</h3>
-          <p class="mock-para"><b>돈이 새는 자리는 사람입니다.</b> 이 사주는 돈을 버는 힘보다 사람에게 쓰는 힘이 먼저 큽니다. 함께 하자는 말에 응한 해에 수입은 늘고 잔고는 줄어드는 패턴이 반복됩니다.</p>
-          <p class="mock-para"><b>버는 방식은 하나로 좁혀야 합니다.</b> 여러 개를 동시에 돌리면 손이 두 개인 사람이 세 개를 들다 하나를 놓치는 구조가 됩니다. 부업은 두 번째가 아니라 첫 번째가 안정된 뒤에 붙이세요.</p>
-          <p class="mock-para"><b>직업은 조직 쪽이 유리합니다.</b> 혼자 하는 일에서 재능은 나지만 돈이 안 남고, 규모가 있는 조직에서 이름이 붙을 때 몸값이 오릅니다.</p>
-          <div class="mock-foot">2 / 3</div>
-        </div>
-      </div>
-
-      <!-- ③ 자미두수 명반 -->
-      <div class="slide" data-slot="2">
-        <div class="mock">
-          <div class="mock-head"><span>팩폭사주 · 정밀 사주 분석지</span><span>p.86</span></div>
-          <p class="mock-part">PART 9</p>
-          <h3 class="mock-title">2027년 정미년, 열두 달</h3>
-          <p class="mock-lead">미리 준비할 달과 그냥 흘려보내야 할 달을 구분했습니다. <span class="tag warn">주의</span> 표시된 달에는 큰 결정을 미루세요.</p>
-          <div class="months">
-            <span>1월 <i class="warn">주의</i></span>
-            <span>2월 <i class="good">기회</i></span>
-            <span>3월</span>
-            <span>4월 <i class="good">기회</i></span>
-            <span>5월 <i class="warn">주의</i></span>
-            <span>6월</span>
-            <span>7월 <i class="warn">주의</i></span>
-            <span>8월</span>
-            <span>9월 <i class="good">기회</i></span>
-            <span>10월 <i class="warn">주의</i></span>
-            <span>11월</span>
-            <span>12월 <i class="good">기회</i></span>
-          </div>
-          <p class="mock-note">돈이 크게 움직이는 달은 4월과 9월입니다. 반대로 5월과 10월에는 계약서에 서명하기 전에 하루를 두고 다시 읽으세요.</p>
-          <div class="mock-foot">3 / 3</div>
-        </div>
-      </div>
+      <!-- ① 재물 팩폭 · ② 열두 달 한눈에 · ③ 자미두수 명반
+           실제 발송본 캡처가 assets/app.js 의 PREVIEW_IMAGES 에서 이 자리에 들어갑니다. -->
+      <div class="slide" data-slot="0"></div>
+      <div class="slide" data-slot="1"></div>
+      <div class="slide" data-slot="2"></div>
     </div>
     <p class="caption">실제로 발송된 분석지입니다. 이름은 ○○○로 가렸습니다.</p>
+
+    <aside class="preview-cta card">
+      <div class="pc-body">
+        <p class="pc-kicker">미리보기 ③ · 자미두수</p>
+        <p class="pc-title">자미두수 정밀 분석지</p>
+        <p class="pc-desc">이 명반에 12궁 전체 풀이 · 대한 · 올해 운까지 · 45쪽</p>
+      </div>
+      <div class="pc-foot">
+        <span class="price">19,000원</span>
+        <a class="btn btn-outline" href="https://app.sajufactory.com/b/pakpok/order?p=ziwei" target="_blank" rel="noopener">자미두수 주문하기</a>
+      </div>
+    </aside>
   </section>
 
   <!-- ───────────── 베스트 3종 ───────────── -->
@@ -239,9 +208,10 @@
   <a class="btn btn-primary" id="sticky-btn" href="#top">무료 맛보기</a>
 </div>
 
-<script src="assets/sterms.js?v=20261218"></script>
-<script src="assets/engine.js?v=20261218"></script>
-<script src="assets/content.js?v=20261218"></script>
-<script src="assets/app.js?v=20261218"></script>
+<script src="assets/sterms.js?v=20261218c"></script>
+<script src="assets/lunar.js?v=20261218c"></script>
+<script src="assets/engine.js?v=20261218c"></script>
+<script src="assets/content.js?v=20261218c"></script>
+<script src="assets/app.js?v=20261218c"></script>
 </body>
 </html>
