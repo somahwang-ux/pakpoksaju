@@ -11,6 +11,10 @@
 </style>
 </head>
 <body>
-<iframe id="phone" src="./index.html" title="mobile preview"></iframe>
+<iframe id="phone" title="mobile preview"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  document.getElementById('phone').src = q.get('src') || './index.html';
+</script>
 </body>
 </html>
