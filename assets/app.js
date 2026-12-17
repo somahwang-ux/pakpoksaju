@@ -7,9 +7,9 @@
   /* 실제 발송본 PDF를 캡처한 이미지. 값이 있으면 목업 대신 그 이미지가 그 자리에 표시됩니다.
      이름·생년월일시는 이미지 자체에서 가림 처리되어 있습니다. */
   var PREVIEW_IMAGES = {
-    0: 'assets/preview-1.jpg?v=20261218c',
-    1: 'assets/preview-2.jpg?v=20261218c',
-    2: 'assets/preview-3.jpg?v=20261218c'
+    0: 'assets/preview-1.jpg?v=20261218d',
+    1: 'assets/preview-2.jpg?v=20261218d',
+    2: 'assets/preview-3.jpg?v=20261218d'
   };
 
   /* 이미지 원본 크기 — 비율을 미리 잡아 두어 로딩 전에도 자리가 흔들리지 않게 합니다 */
