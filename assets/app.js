@@ -211,6 +211,8 @@
 
   function syncDateUI() {
     var cal = calValue();
+    /* 날짜를 고치기 시작했으면 지난번 제출 안내는 지웁니다 */
+    if (errEl && !errEl.hidden) errEl.hidden = true;
     dateLabel.textContent = CAL_LABEL[cal] || CAL_LABEL.solar;
     var text = CAL_HINT[cal] || CAL_HINT.solar;
     var bad = false;
