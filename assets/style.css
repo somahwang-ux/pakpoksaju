@@ -450,7 +450,19 @@ h2 {
 }
 .slides::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 100%; scroll-snap-align: center; padding: 2px; }
-.slide img { width: 100%; display: block; border-radius: 14px; }
+.slide img {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+  background: #fdfbf7;
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.95);
+}
+.slide-cap {
+  margin: 10px 2px 0;
+  font-size: 11.5px;
+  color: var(--muted-2);
+  text-align: center;
+}
 
 .mock {
   background: #f7f5f0;

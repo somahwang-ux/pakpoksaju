@@ -4,10 +4,20 @@
 (function () {
   'use strict';
 
-  /* 실제 PDF 캡처 이미지를 쓰고 싶으면 아래에 경로를 넣으세요.
-     예: { 0: 'assets/preview-1.jpg', 1: 'assets/preview-2.jpg', 2: 'assets/preview-3.jpg' }
-     값이 있으면 목업 대신 그 이미지가 그 자리에 표시됩니다. */
-  var PREVIEW_IMAGES = { 0: '', 1: '', 2: '' };
+  /* 실제 발송본 PDF를 캡처한 이미지. 값이 있으면 목업 대신 그 이미지가 그 자리에 표시됩니다.
+     이름·생년월일시는 이미지 자체에서 가림 처리되어 있습니다. */
+  var PREVIEW_IMAGES = {
+    0: 'assets/preview-1.jpg?v=20261218',
+    1: 'assets/preview-2.jpg?v=20261218',
+    2: 'assets/preview-3.jpg?v=20261218'
+  };
+
+  /* 이미지 아래 한 줄 설명 */
+  var PREVIEW_CAPS = {
+    0: '실제 분석지 94쪽 · 재물 파트 p.36',
+    1: '실제 분석지 94쪽 · 월별 운세 p.60',
+    2: '자미두수 정밀 분석지 45쪽 · 명반 p.5'
+  };
 
   var ORDER = {
     newyear: 'https://app.sajufactory.com/b/pakpok/order?p=newyear',
@@ -225,7 +235,10 @@
   Array.prototype.forEach.call(document.querySelectorAll('.slide'), function (sl) {
     var i = +sl.dataset.slot;
     var src = PREVIEW_IMAGES[i];
-    if (src) sl.innerHTML = '<img src="' + src + '" alt="팩폭사주 분석지 미리보기 ' + (i + 1) + '" loading="lazy" />';
+    if (!src) return;
+    var cap = PREVIEW_CAPS[i] || '';
+    sl.innerHTML = '<img src="' + src + '" alt="팩폭사주 실제 분석지 미리보기 ' + (i + 1) + ' — ' + cap + '" loading="lazy" />'
+      + (cap ? '<p class="slide-cap">' + cap + '</p>' : '');
   });
 
   /* ───────── 하단 고정 CTA ───────── */
