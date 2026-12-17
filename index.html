@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>팩폭사주 | 무료 사주 맛보기 — 지금 내 사주가 막히는 진짜 이유</title>
+<meta name="description" content="이름과 생년월일만 넣으면 30초. 실제 만세력으로 계산한 내 사주 원국과 팩폭 네 문단을 무료로. 2027 정미년 신년운세·정밀 사주 분석지·재물운까지." />
+<meta name="theme-color" content="#06141B" />
+<meta property="og:title" content="팩폭사주 | 무료 사주 맛보기" />
+<meta property="og:description" content="듣기 좋은 말 대신, 지금 내 사주가 막히는 진짜 이유만 짚어드립니다. 30초 무료 맛보기." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235FE9C5'/%3E%3Cstop offset='0.55' stop-color='%238F7DFF'/%3E%3Cstop offset='1' stop-color='%23FF9BC0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <span class="orb" aria-hidden="true"></span>
+    <span>팩폭사주</span>
+  </a>
+  <a class="top-link" href="#products">분석지 16종</a>
+</header>
+
+<main id="top">
+
+  <!-- ───────────── HERO / 무료 맛보기 폼 ───────────── -->
+  <section class="hero">
+    <p class="kicker">2027 정미년 · 실제 만세력 계산</p>
+    <h1>듣기 좋은 말 대신,<br />지금 내 사주가 막히는<br /><em>진짜 이유</em>만 짚어드립니다.</h1>
+    <p class="sub">
+      이름과 생년월일만 넣으면 <strong>30초</strong>. 태어난 날을 실제로 계산한 만세력으로
+      내 사주 원국과 팩폭 네 문단을 무료로 보여 드립니다. 가입도, 결제도 없습니다.
+    </p>
+
+    <form id="teaser" class="card form" novalidate>
+      <div class="field">
+        <label for="f-name">이름 <span class="opt">(별명도 괜찮아요)</span></label>
+        <input id="f-name" name="name" type="text" inputmode="text" autocomplete="nickname"
+               maxlength="20" placeholder="결과에 표시할 이름" />
+      </div>
+
+      <div class="field">
+        <span class="label">성별 <span class="opt">(선택)</span></span>
+        <div class="seg" role="radiogroup" aria-label="성별">
+          <label><input type="radio" name="gender" value="f" /><span>여성</span></label>
+          <label><input type="radio" name="gender" value="m" /><span>남성</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-date">양력 생년월일</label>
+        <input id="f-date" name="birth" type="date" min="1900-01-01" max="2040-12-31" required />
+      </div>
+
+      <div class="field">
+        <label for="f-time">태어난 시</label>
+        <select id="f-time" name="hour">
+          <option value="-1" selected>태어난 시간을 몰라요</option>
+          <option value="0">자시 · 23:00~00:59</option>
+          <option value="1">축시 · 01:00~02:59</option>
+          <option value="2">인시 · 03:00~04:59</option>
+          <option value="3">묘시 · 05:00~06:59</option>
+          <option value="4">진시 · 07:00~08:59</option>
+          <option value="5">사시 · 09:00~10:59</option>
+          <option value="6">오시 · 11:00~12:59</option>
+          <option value="7">미시 · 13:00~14:59</option>
+          <option value="8">신시 · 15:00~16:59</option>
+          <option value="9">유시 · 17:00~18:59</option>
+          <option value="10">술시 · 19:00~20:59</option>
+          <option value="11">해시 · 21:00~22:59</option>
+        </select>
+      </div>
+
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="btn btn-primary">내 사주 무료로 보기</button>
+      <p class="fine">
+        입력한 정보는 서버로 보내지 않고 이 브라우저에서만 계산합니다.<br />
+        만세력 기준: 입춘 기준 년주 · 절기 기준 월주 · 60갑자 일주
+      </p>
+    </form>
+  </section>
+
+  <!-- ───────────── 무료 결과 ───────────── -->
+  <section id="result" class="result" hidden aria-live="polite"></section>
+
+  <!-- ───────────── 분석지 미리보기 ───────────── -->
+  <section id="preview" class="preview">
+    <p class="kicker">미리보기</p>
+    <h2>실제 분석지에는 이렇게 씁니다</h2>
+    <p class="section-sub">100쪽 안팎의 PDF로 나가는 분석지 중 세 장을 그대로 옮겼습니다. 옆으로 넘겨 보세요.</p>
+
+    <div class="tabs" role="tablist" aria-label="미리보기 선택">
+      <button class="tab is-on" role="tab" data-slide="0" aria-selected="true">평생 운의 흐름</button>
+      <button class="tab" role="tab" data-slide="1" aria-selected="false">재물·직업 팩폭</button>
+      <button class="tab" role="tab" data-slide="2" aria-selected="false">2027년 열두 달</button>
+    </div>
+
+    <div class="slides" id="slides">
+      <!-- ① 평생 운의 흐름 -->
+      <div class="slide" data-slot="0">
+        <div class="mock">
+          <div class="mock-head"><span>팩폭사주 · 정밀 사주 분석지</span><span>p.12</span></div>
+          <p class="mock-part">PART 2</p>
+          <h3 class="mock-title">평생 운의 흐름과 영역별 순위</h3>
+          <p class="mock-lead">같은 사주라도 영역마다 힘이 붙는 때가 다릅니다. 이 사주는 <b>일과 재물</b>이 먼저 열리고, <b>인연</b>은 늦게 안정되는 쪽입니다.</p>
+          <table class="rank">
+            <tr><th>일·직업</th><td class="bar"><i style="width:88%"></i></td><td class="num">2위</td></tr>
+            <tr><th>재물</th><td class="bar"><i style="width:76%"></i></td><td class="num">3위</td></tr>
+            <tr><th>건강</th><td class="bar"><i style="width:58%"></i></td><td class="num">4위</td></tr>
+            <tr><th>인연</th><td class="bar"><i style="width:44%"></i></td><td class="num">5위</td></tr>
+            <tr><th>자녀·가족</th><td class="bar"><i style="width:92%"></i></td><td class="num">1위</td></tr>
+          </table>
+          <p class="mock-note">20대 후반과 40대 초반이 가장 크게 열린 구간입니다. 이 두 구간에서 무엇을 시작했는지가 뒤의 20년을 갈랐습니다.</p>
+          <div class="mock-foot">1 / 3</div>
+        </div>
+      </div>
+
+      <!-- ② 재물·직업 -->
+      <div class="slide" data-slot="1">
+        <div class="mock">
+          <div class="mock-head"><span>팩폭사주 · 정밀 사주 분석지</span><span>p.48</span></div>
+          <p class="mock-part">PART 5</p>
+          <h3 class="mock-title">재물·직업 팩폭</h3>
+          <p class="mock-para"><b>돈이 새는 자리는 사람입니다.</b> 이 사주는 돈을 버는 힘보다 사람에게 쓰는 힘이 먼저 큽니다. 함께 하자는 말에 응한 해에 수입은 늘고 잔고는 줄어드는 패턴이 반복됩니다.</p>
+          <p class="mock-para"><b>버는 방식은 하나로 좁혀야 합니다.</b> 여러 개를 동시에 돌리면 손이 두 개인 사람이 세 개를 들다 하나를 놓치는 구조가 됩니다. 부업은 두 번째가 아니라 첫 번째가 안정된 뒤에 붙이세요.</p>
+          <p class="mock-para"><b>직업은 조직 쪽이 유리합니다.</b> 혼자 하는 일에서 재능은 나지만 돈이 안 남고, 규모가 있는 조직에서 이름이 붙을 때 몸값이 오릅니다.</p>
+          <div class="mock-foot">2 / 3</div>
+        </div>
+      </div>
+
+      <!-- ③ 2027 열두 달 -->
+      <div class="slide" data-slot="2">
+        <div class="mock">
+          <div class="mock-head"><span>팩폭사주 · 정밀 사주 분석지</span><span>p.86</span></div>
+          <p class="mock-part">PART 9</p>
+          <h3 class="mock-title">2027년 정미년, 열두 달</h3>
+          <p class="mock-lead">미리 준비할 달과 그냥 흘려보내야 할 달을 구분했습니다. <span class="tag warn">주의</span> 표시된 달에는 큰 결정을 미루세요.</p>
+          <div class="months">
+            <span>1월 <i class="warn">주의</i></span>
+            <span>2월 <i class="good">기회</i></span>
+            <span>3월</span>
+            <span>4월 <i class="good">기회</i></span>
+            <span>5월 <i class="warn">주의</i></span>
+            <span>6월</span>
+            <span>7월 <i class="warn">주의</i></span>
+            <span>8월</span>
+            <span>9월 <i class="good">기회</i></span>
+            <span>10월 <i class="warn">주의</i></span>
+            <span>11월</span>
+            <span>12월 <i class="good">기회</i></span>
+          </div>
+          <p class="mock-note">돈이 크게 움직이는 달은 4월과 9월입니다. 반대로 5월과 10월에는 계약서에 서명하기 전에 하루를 두고 다시 읽으세요.</p>
+          <div class="mock-foot">3 / 3</div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">예시 화면입니다. 실제 분석지는 신청하신 생년월일시로 새로 씁니다.</p>
+  </section>
+
+  <!-- ───────────── 베스트 3종 ───────────── -->
+  <section id="products" class="products">
+    <p class="kicker">많이 찾는 3종</p>
+    <h2>내 사주를 제대로 보려면</h2>
+    <p class="section-sub">16종 중 가장 많이 주문하는 세 가지만 먼저 모았습니다.</p>
+
+    <div class="product-list">
+      <article class="card product is-best">
+        <span class="badge">추천</span>
+        <h3>2027 신년운세</h3>
+        <p class="p-desc">정미년 열두 달의 흐름과 조심할 시기</p>
+        <p class="p-meta">새해 열두 달 · 달마다 직설 풀이</p>
+        <div class="p-foot">
+          <span class="price">25,000원</span>
+          <a class="btn btn-primary" href="https://app.sajufactory.com/b/pakpok/order?p=newyear" target="_blank" rel="noopener">주문하기</a>
+        </div>
+      </article>
+
+      <article class="card product">
+        <h3>정밀 사주 분석지</h3>
+        <p class="p-desc">평생 달력·순위표·재물·인연·건강·직업 종합</p>
+        <p class="p-meta">100쪽 안팎 · 가장 자세한 분석</p>
+        <div class="p-foot">
+          <span class="price">39,000원</span>
+          <a class="btn btn-outline" href="https://app.sajufactory.com/b/pakpok/order?p=premium" target="_blank" rel="noopener">주문하기</a>
+        </div>
+      </article>
+
+      <article class="card product">
+        <h3>재물운</h3>
+        <p class="p-desc">돈이 모이는 때와 길, 새는 자리</p>
+        <p class="p-meta">재물·일의 흐름 집중</p>
+        <div class="p-foot">
+          <span class="price">25,000원</span>
+          <a class="btn btn-outline" href="https://app.sajufactory.com/b/pakpok/order?p=wealth" target="_blank" rel="noopener">주문하기</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="trust">
+      생년월일 입력 후 안내 계좌로 입금하시면, 확인 즉시 몇 분 내에 이메일 PDF로 자동 발송됩니다.
+      분석지가 만들어지기 전에는 전액 환불됩니다.
+    </p>
+
+    <a class="all-link" href="https://app.sajufactory.com/b/pakpok" target="_blank" rel="noopener">
+      전체 16종 분석지 보기 <span aria-hidden="true">→</span>
+    </a>
+
+    <div class="faq">
+      <details class="card"><summary>입금하면 언제 받나요?</summary><p>판매자가 입금을 확인하면 자동으로 분석이 시작되고, 보통 몇 분 안에 이메일로 도착합니다. 입금 확인은 영업시간에 이루어져 시간이 걸릴 수 있습니다.</p></details>
+      <details class="card"><summary>태어난 시간을 몰라도 되나요?</summary><p>괜찮습니다. 시간을 모른다고 선택하면 날짜 기준으로 분석하고, 시간이 필요한 풀이만 덜 자세해집니다.</p></details>
+      <details class="card"><summary>환불은 되나요?</summary><p>분석지를 만들기 전에는 전액 환불됩니다. 개인별로 바로 만드는 디지털 콘텐츠라 발송이 시작된 뒤에는 단순 변심 환불이 어렵습니다.</p></details>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-brand"><span class="orb small" aria-hidden="true"></span> 팩폭사주</p>
+    <p>분석지는 생년월일시를 바탕으로 계산한 명리 풀이입니다. 미래를 확정하거나 결과를 보장하지 않으며, 의료·법률·투자 등 중요한 결정을 대신하지 않습니다.</p>
+    <p class="foot-links">
+      <a href="https://app.sajufactory.com/legal/terms" target="_blank" rel="noopener">이용약관</a>
+      <span>·</span>
+      <a href="https://app.sajufactory.com/legal/privacy" target="_blank" rel="noopener">개인정보 처리방침</a>
+      <span>·</span>
+      <a href="https://app.sajufactory.com/legal/refund" target="_blank" rel="noopener">환불·청약철회 안내</a>
+    </p>
+  </footer>
+</main>
+
+<div class="sticky" id="sticky" hidden>
+  <span class="sticky-txt" id="sticky-txt">30초면 무료로 보여 드립니다</span>
+  <a class="btn btn-primary" id="sticky-btn" href="#top">무료 맛보기</a>
+</div>
+
+<script src="assets/sterms.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/content.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
