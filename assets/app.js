@@ -12,6 +12,13 @@
     2: 'assets/preview-3.jpg?v=20261218c'
   };
 
+  /* 이미지 원본 크기 — 비율을 미리 잡아 두어 로딩 전에도 자리가 흔들리지 않게 합니다 */
+  var PREVIEW_SIZE = {
+    0: [900, 1275],
+    1: [900, 1275],
+    2: [900, 845]
+  };
+
   /* 이미지 아래 한 줄 설명 */
   var PREVIEW_CAPS = {
     0: '실제 분석지 94쪽 · 재물 파트 p.36',
@@ -302,12 +309,24 @@
   /* ───────── 미리보기 탭 · 스와이프 ───────── */
   var slidesEl = $('#slides');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var current = 0;
+
+  /* 지금 보이는 장의 높이에 캐러셀 높이를 맞춥니다 (③ 명반은 하단 여백을 잘라 짧습니다) */
+  function fitSlides() {
+    var sl = slidesEl.children[current];
+    if (!sl) return;
+    var h = sl.getBoundingClientRect().height;
+    if (h > 40) slidesEl.style.height = h + 'px';
+  }
+  window.addEventListener('resize', fitSlides);
 
   function setTab(i) {
+    current = i;
     tabs.forEach(function (t, k) {
       t.classList.toggle('is-on', k === i);
       t.setAttribute('aria-selected', k === i ? 'true' : 'false');
     });
+    fitSlides();
   }
   tabs.forEach(function (t, k) {
     t.addEventListener('click', function () {
@@ -330,9 +349,13 @@
     var src = PREVIEW_IMAGES[i];
     if (!src) return;
     var cap = PREVIEW_CAPS[i] || '';
-    sl.innerHTML = '<img src="' + src + '" alt="팩폭사주 실제 분석지 미리보기 ' + (i + 1) + ' — ' + cap + '" loading="lazy" />'
+    var dim = PREVIEW_SIZE[i] || [900, 1275];
+    sl.innerHTML = '<img src="' + src + '" width="' + dim[0] + '" height="' + dim[1]
+      + '" alt="팩폭사주 실제 분석지 미리보기 ' + (i + 1) + ' — ' + cap + '" loading="lazy" />'
       + (cap ? '<p class="slide-cap">' + cap + '</p>' : '');
   });
+  fitSlides();
+  window.addEventListener('load', fitSlides);
 
   /* ───────── 하단 고정 CTA ───────── */
   var lastY = 0;

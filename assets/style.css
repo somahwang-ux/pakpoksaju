@@ -443,11 +443,13 @@ h2 {
 }
 .slides {
   display: flex;
+  align-items: flex-start;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   border-radius: 16px;
   -webkit-overflow-scrolling: touch;
+  transition: height 0.28s ease;
 }
 .slides::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 100%; scroll-snap-align: center; padding: 2px; }
