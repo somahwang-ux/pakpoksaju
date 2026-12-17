@@ -135,6 +135,9 @@ main {
   letter-spacing: -0.02em;
 }
 .hero h1 em {
+  display: inline-block;
+  padding: 0.08em 0.04em;
+  margin: -0.08em -0.04em;
   font-style: normal;
   background: linear-gradient(100deg, var(--mint-2), var(--lav) 70%);
   -webkit-background-clip: text;
@@ -308,6 +311,7 @@ input::placeholder { color: rgba(233, 251, 255, 0.3); }
   position: relative;
 }
 .pillar.is-day { border-color: var(--line-strong); box-shadow: 0 0 0 1px rgba(95, 233, 197, 0.18) inset; }
+.pillar.is-day .tg { color: var(--mint); font-weight: 700; }
 .pillar.is-empty { opacity: 0.55; }
 .pillar .lbl {
   display: block;
@@ -335,20 +339,7 @@ input::placeholder { color: rgba(233, 251, 255, 0.3); }
 }
 .pillar .tg-b { font-size: 10.5px; color: var(--muted); height: 15px; }
 .pillar .han-b { display: block; font-family: var(--serif); font-size: 27px; line-height: 1.35; font-weight: 700; }
-.pillar.is-day .han, .pillar.is-day .han-b { color: var(--mint); }
-.pillar .daytag {
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 10px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--mint-2), var(--lav));
-  color: #04171b;
-  font-weight: 700;
-  white-space: nowrap;
-}
+.pillar.is-day .han { color: var(--mint); }
 
 /* 오행 */
 .elem-block { margin-bottom: 14px; }

@@ -177,9 +177,8 @@
   function pillarCard(kor, han, stem, branch, tg, isDay) {
     var se = S.STEM_ELEM[stem], be = S.BRANCH_ELEM[branch];
     var h = '<div class="pillar' + (isDay ? ' is-day' : '') + '">';
-    if (isDay) h += '<span class="daytag">일간</span>';
     h += '<span class="lbl">' + kor + ' ' + han + '</span>';
-    h += '<div class="tg">' + (isDay ? '&nbsp;' : tg.stem) + '</div>';
+    h += '<div class="tg">' + tg.stem + '</div>';
     h += '<span class="han e' + se + '">' + S.STEMS[stem] + '<span class="hint">' + S.ST_HANJA[stem] + '</span></span>';
     h += '<span class="han-b e' + be + '">' + S.BRANCHES[branch] + '<span class="hint">' + S.BR_HANJA[branch] + '</span></span>';
     h += '<div class="tg-b">' + tg.branch + '</div>';
