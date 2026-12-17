@@ -51,8 +51,14 @@ assets/app.js         폼 처리 · 결과 렌더 · 미리보기 탭 · 하단 
 ## 자주 고칠 곳
 
 - **상품·가격·주문 링크**: `assets/app.js` 의 `ORDER` 객체와 `index.html` 의 `#products` 섹션
-  - 신년운세 `order?p=newyear` (25,000원) · 정밀 사주 분석지 `order?p=premium` (39,000원) · 재물운 `order?p=wealth` (25,000원)
-  - 자미두수 정밀 분석지 `order?p=ziwei` (19,000원, 45쪽) — 미리보기 ③ 아래 `aside.preview-cta` 에서 주문으로 연결
+  - 전체 6종 (2026-12-18 사주팩토리 상품 개편 기준) — `https://app.sajufactory.com/b/pakpok`
+    - 자미두수 정밀 분석지 `order?p=ziwei` (14,900원, 45쪽) — 미리보기 ③ 아래 `aside.preview-cta` 에서 주문으로 연결
+    - 정밀 사주 분석지 `order?p=premium` (29,000원, 100쪽 안팎)
+    - 신년운세 `order?p=newyear` (19,900원) — 베스트 3종의 '추천'
+    - 즉문즉설 `order?p=qna` (9,900원, 입문) — `#products` 의 `p.cta-more.product-entry` 보조 링크
+    - 재물운 `order?p=wealth` (19,000원)
+    - 궁합 `order?p=compatibility` (29,000원, 두 사람) — 개별 카드 없이 '전체 6종 분석지 보기' 링크로만 연결
+  - 가격·구성을 바꿀 때는 이 목록, `index.html` 의 `#products` 가격, `aside.preview-cta` 가격을 함께 고치고 `?v=` 를 올립니다.
 - **음력 데이터**: `assets/lunar.js` 의 `INFO` 배열(1900~2050). 범위를 넓히려면 기준점(`ANCHOR_DAY`)과 배열 길이를 함께 늘려야 합니다.
 - **분석지 미리보기 3장을 실제 PDF 캡처로 교체**: 이미지를 `assets/`에 넣고
   `assets/app.js` 맨 위 `PREVIEW_IMAGES = { 0: 'assets/preview-1.jpg', 1: '...', 2: '...' }` 에 경로를 채우면 그 이미지가 자리에 표시됩니다.
