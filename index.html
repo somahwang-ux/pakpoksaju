@@ -56,6 +56,7 @@
       <div class="field">
         <label for="f-date">양력 생년월일</label>
         <input id="f-date" name="birth" type="date" min="1900-01-01" max="2040-12-31" required />
+        <p class="hint-line">음력 생일은 양력으로 바꿔 넣어 주세요.</p>
       </div>
 
       <div class="field">
@@ -75,6 +76,7 @@
           <option value="10">술시 · 19:00~20:59</option>
           <option value="11">해시 · 21:00~22:59</option>
         </select>
+        <p class="hint-line">23시대 출생은 다음 날 날짜로 넣으면 관례(자시 일주 넘김)와 같아집니다.</p>
       </div>
 
       <p id="form-error" class="form-error" role="alert" hidden></p>

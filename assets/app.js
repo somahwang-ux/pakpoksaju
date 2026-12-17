@@ -165,9 +165,9 @@
 
     /* CTA */
     html += '<div class="cta-card">';
-    html += '<h3>내 사주에서 돈·관계·일 흐름까지<br />' + len + '글자 뒤의 100쪽</h3>';
+    html += '<h3>여기까지가 원국 ' + len + '글자 맛보기입니다</h3>';
     html += '<p>지금 보신 건 원국 ' + len + '글자와 2027년 한 글자입니다. 100쪽 분석지에서는 대운·세운·월운과 격국·용신까지 맞춰 재물·인연·건강·직업의 시기와 순위를 뽑습니다.</p>';
-    html += '<a class="btn btn-primary" href="' + ORDER.premium + '" target="_blank" rel="noopener">100쪽 전체로 보기</a>';
+    html += '<a class="btn btn-primary btn-long" href="' + ORDER.premium + '" target="_blank" rel="noopener">내 사주에서 돈·관계·일 흐름까지 100쪽 전체로 보기</a>';
     html += '<p class="cta-more">가볍게 시작하려면 <a href="' + ORDER.newyear + '" target="_blank" rel="noopener">2027 신년운세</a> · 돈만 보려면 <a href="' + ORDER.wealth + '" target="_blank" rel="noopener">재물운</a></p>';
     html += '</div>';
 
