@@ -44,7 +44,11 @@
   var sticky = $('#sticky');
   var stickyTxt = $('#sticky-txt');
   var stickyBtn = $('#sticky-btn');
-  var dateEl = $('#f-date');
+  var yEl = $('#f-year');
+  var mEl = $('#f-month');
+  var dEl = $('#f-day');
+  var dateGroup = $('#f-date-group');
+  var dateEls = [yEl, mEl, dEl];
   var dateLabel = $('#f-date-label');
   var dateHint = $('#f-date-hint');
 
@@ -76,14 +80,110 @@
     return el ? el.value : 'solar';
   }
 
-  function readDate() {
-    var raw = dateEl.value;
-    if (!raw) return null;
-    var p = raw.split('-');
-    var y = +p[0], m = +p[1], d = +p[2];
-    if (!y || !m || !d) return null;
-    return { y: y, m: m, d: d };
+  /* ───────── 생년월일 — 연 · 월 · 일 세 칸 직접 입력 ───────── */
+  function num(el) { return String(el.value || '').replace(/[^0-9]/g, ''); }
+
+  function focusField(el) {
+    if (!el) return;
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+    try { var L = el.value.length; el.setSelectionRange(L, L); } catch (e) {}
   }
+
+  /* 세 칸이 모두 채워졌을 때만 날짜로 읽습니다 (연 4자리 · 월 1자리 이상 · 일 1자리 이상) */
+  function readDate() {
+    var y = num(yEl), m = num(mEl), d = num(dEl);
+    if (y.length !== 4 || !m || !d) return null;
+    return { y: +y, m: +m, d: +d };
+  }
+
+  function validYmd(dt) {
+    var chk = new Date(Date.UTC(dt.y, dt.m - 1, dt.d));
+    return chk.getUTCFullYear() === dt.y && chk.getUTCMonth() === dt.m - 1 && chk.getUTCDate() === dt.d;
+  }
+
+  /* 실시간 안내용 검사. 문제가 없으면 빈 문자열. */
+  function dateProblem(dt, cal) {
+    if (dt.y < 1900 || dt.y > 2040) return '1900년부터 2040년 사이로 넣어 주세요.';
+    if (dt.m < 1 || dt.m > 12) return '달은 1~12 사이 숫자로 넣어 주세요.';
+    if (dt.d < 1) return '날은 1부터 넣어 주세요.';
+    if (cal === 'solar') {
+      if (dt.d > 31) return '날은 31일까지만 있습니다.';
+      if (!validYmd(dt)) return '그 달에 없는 날짜입니다. 생년월일을 다시 확인해 주세요.';
+    } else if (dt.d > 30) {
+      return '음력은 그 달의 29일이나 30일까지만 있습니다.';
+    }
+    return '';
+  }
+
+  function missingMsg(raw) {
+    if (raw.y.length !== 4) {
+      focusField(yEl);
+      return '태어난 해를 네 자리 숫자로 넣어 주세요. (예: 1974)';
+    }
+    if (!raw.m) {
+      focusField(mEl);
+      return '태어난 달을 넣어 주세요.';
+    }
+    focusField(dEl);
+    return '태어난 날을 넣어 주세요.';
+  }
+
+  /* 네 자리를 다 치면 달 칸으로, 달·날은 한 자리로 확정되는 경우 바로 다음 칸으로 넘깁니다
+     — 달은 2~9, 날은 4~9가 한 자리로 확정됩니다(20~31, 30~31은 두 자리를 기다립니다) */
+  function autoAdvance(el, v) {
+    if (el === yEl) {
+      if (v.length === 4) focusField(mEl);
+      return;
+    }
+    if (el === mEl) {
+      if (v.length === 2 || (v.length === 1 && +v >= 2)) focusField(dEl);
+      return;
+    }
+  }
+
+  /* 붙여넣기: 19741129 · 1974-11-29 · 1974.11.29 처럼 통째로 들어오면 세 칸에 나눠 넣습니다 */
+  function distribute(text) {
+    var dg = String(text || '').replace(/[^0-9]/g, '');
+    if (dg.length < 8) return false;
+    yEl.value = dg.slice(0, 4);
+    mEl.value = dg.slice(4, 6);
+    dEl.value = dg.slice(6, 8);
+    return true;
+  }
+
+  dateEls.forEach(function (el, i) {
+    el.addEventListener('input', function () {
+      var max = el === yEl ? 4 : 2;
+      var v = num(el);
+      if (v.length > max) v = v.slice(0, max);
+      if (v !== el.value) el.value = v;
+      syncDateUI();
+      autoAdvance(el, v);
+    });
+    el.addEventListener('change', syncDateUI);
+    /* 칸을 다시 눌렀을 때는 기존 숫자를 골라 둡니다 — 바로 다시 치면 덮어써집니다 */
+    el.addEventListener('focus', function () { try { el.select(); } catch (err) {} });
+    /* 빈 칸에서 지우기를 누르면 앞 칸으로 돌아가 이어서 지웁니다 */
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace' && el.value === '' && i > 0) {
+        e.preventDefault();
+        var prev = dateEls[i - 1];
+        prev.focus();
+        try { var L = prev.value.length; prev.setSelectionRange(L, L); } catch (err) {}
+        syncDateUI();
+      }
+    });
+  });
+
+  dateGroup.addEventListener('paste', function (e) {
+    var cd = e.clipboardData || window.clipboardData;
+    if (!cd) return;
+    if (distribute(cd.getData('text'))) {
+      e.preventDefault();
+      focusField(dEl);
+      syncDateUI();
+    }
+  });
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function isoDate(o) { return o.y + '-' + pad2(o.m) + '-' + pad2(o.d); }
@@ -113,23 +213,34 @@
     var cal = calValue();
     dateLabel.textContent = CAL_LABEL[cal] || CAL_LABEL.solar;
     var text = CAL_HINT[cal] || CAL_HINT.solar;
-    if (cal !== 'solar') {
-      var dt = readDate();
-      if (dt) {
+    var bad = false;
+    var dt = readDate();
+    if (dt) {
+      var prob = dateProblem(dt, cal);
+      if (prob) {
+        text = prob;
+        bad = true;
+      } else if (cal !== 'solar') {
         var r = solarFrom(dt, cal);
-        text = r.ok
-          ? '음력 ' + isoDate(dt) + (cal === 'lunar-leap' ? '(윤달)' : '') + ' → 양력 ' + isoDate(r) + '로 계산합니다.'
-          : calError(r, dt, cal);
+        if (!r.ok) {
+          text = calError(r, dt, cal);
+          bad = true;
+        } else if (r.y > 2040) {
+          text = '음력 ' + isoDate(dt) + (cal === 'lunar-leap' ? '(윤달)' : '') + ' → 양력 ' + isoDate(r)
+            + '년이라 지금은 계산할 수 없습니다. 2040년까지의 생일만 지원합니다.';
+          bad = true;
+        } else {
+          text = '음력 ' + isoDate(dt) + (cal === 'lunar-leap' ? '(윤달)' : '') + ' → 양력 ' + isoDate(r) + '로 계산합니다.';
+        }
       }
     }
-    dateHint.textContent = text;
+    if (dateHint.textContent !== text) dateHint.textContent = text;
+    dateGroup.classList.toggle('is-bad', bad);
   }
 
   Array.prototype.forEach.call(form.querySelectorAll('input[name="cal"]'), function (el) {
     el.addEventListener('change', syncDateUI);
   });
-  dateEl.addEventListener('change', syncDateUI);
-  dateEl.addEventListener('input', syncDateUI);
   syncDateUI();
 
   /* ───────── 폼 ───────── */
@@ -137,21 +248,36 @@
     e.preventDefault();
     errEl.hidden = true;
 
-    var dt = readDate();
-    if (!dt) {
-      return fail('생년월일을 입력해 주세요.');
+    var raw = { y: num(yEl), m: num(mEl), d: num(dEl) };
+    if (raw.y.length !== 4 || !raw.m || !raw.d) {
+      return fail(missingMsg(raw));
     }
+    var dt = { y: +raw.y, m: +raw.m, d: +raw.d };
+    var cal = calValue();
     var y = dt.y, m = dt.m, d = dt.d;
-    if (!y || !m || !d || y < 1900 || y > 2040) {
+    if (y < 1900 || y > 2040) {
+      focusField(yEl);
       return fail('1900년부터 2040년 사이의 생년월일을 넣어 주세요.');
     }
-    var check = new Date(Date.UTC(y, m - 1, d));
-    if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) {
-      return fail('없는 날짜입니다. 생년월일을 다시 확인해 주세요.');
+    if (m < 1 || m > 12) {
+      focusField(mEl);
+      return fail('달은 1~12 사이 숫자로 넣어 주세요.');
+    }
+    if (d < 1 || d > 31) {
+      focusField(dEl);
+      return fail('날은 1~31 사이 숫자로 넣어 주세요.');
+    }
+    if (cal === 'solar') {
+      if (!validYmd(dt)) {
+        focusField(dEl);
+        return fail('없는 날짜입니다. 생년월일을 다시 확인해 주세요.');
+      }
+    } else if (d > 30) {
+      focusField(dEl);
+      return fail('음력은 그 달의 29일이나 30일까지만 있습니다. 날짜를 다시 확인해 주세요.');
     }
 
     /* 음력이면 양력으로 바꿔 계산하고, 결과 카드에 두 날짜를 함께 남깁니다. */
-    var cal = calValue();
     var conv = null;
     if (cal !== 'solar') {
       var r = solarFrom(dt, cal);
@@ -373,6 +499,6 @@
     if (!resultEl.hidden) return; // 결과 이후엔 링크(주문)로 동작
     e.preventDefault();
     document.getElementById('top').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(function () { $('#f-date').focus({ preventScroll: true }); }, 500);
+    setTimeout(function () { focusField(yEl); }, 500);
   });
 })();
