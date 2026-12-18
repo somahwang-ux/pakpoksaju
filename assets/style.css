@@ -376,12 +376,12 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   background: #fff;
 }
 .dm-art {
-  position: relative; width: 100%; height: 122px;
+  position: relative; width: 100%; height: 146px;
   display: flex; align-items: center; justify-content: center;
   border-bottom: 1px solid var(--line);
   background: linear-gradient(135deg, #fffdf8 0%, #f6f1e5 100%);
 }
-.dm-svg { width: 78px; height: 96px; }
+.dm-svg { width: 108px; height: 122px; }
 .dm-tag {
   position: absolute; left: 13px; top: 12px;
   padding: 3px 9px; border-radius: 999px;
@@ -819,9 +819,9 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   .sec { padding-top: 32px; margin-top: 28px; }
   .sec-lead { font-size: 14px; }
   .dm-card { margin: 16px 0 18px; }
-  .dm-art { height: 168px; }
-  .dm-svg { width: 104px; height: 130px; }
-  .dm-glyph { font-size: 84px; right: 28px; bottom: -18px; }
+  .dm-art { height: 210px; }
+  .dm-svg { width: 150px; height: 172px; }
+  .dm-glyph { font-size: 104px; right: 34px; bottom: -22px; }
   .dm-body { padding: 20px 22px 22px; }
   .dm-title { font-size: 20px; }
   .dm-lead { font-size: 14px; }
