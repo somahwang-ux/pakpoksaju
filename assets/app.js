@@ -570,7 +570,8 @@
     /* ── 머리말 ── */
     h += '<header class="paper-head">';
     h += '<p class="ph-kicker">기본 사주 풀이</p>';
-    h += '<h2 class="ph-title">' + st.name + st.elem + ' <span class="ph-han">(' + st.hanja + han[st.elem === '목' ? 0 : st.elem === '화' ? 1 : st.elem === '토' ? 2 : st.elem === '금' ? 3 : 4] + ')</span> 일간</h2>';
+    h += '<h2 class="ph-title">' + st.name + st.elem + '<span class="ph-han">('
+      + st.hanja + S.ELEM_HANJA[['목', '화', '토', '금', '수'].indexOf(st.elem)] + ')</span> 일간</h2>';
     h += '<p class="ph-who">' + (name ? esc(name) + ' 님' : (opts.example ? '예시 사주' : '이름 없이 본 사주')) + ' <span class="ph-dot">·</span> ' + dateTxt + '</p>';
     h += '<p class="ph-src">' + today.y + '.' + today.m + '.' + today.d + ' ' + todayIljin + '일 기준 · '
       + sj.monthTerm + ' 절입 이후 ' + mo.name + '월(' + mo.season + ')</p>';
@@ -617,8 +618,8 @@
     h += '<div class="dm-card el-' + ELEM_CLASS[sj.dayElem] + '">';
     h += '<div class="dm-art">' + stemArt(sj.dayStem) + '<span class="dm-glyph">' + st.hanja + '</span></div>';
     h += '<div class="dm-body"><h3 class="dm-title">' + dm.title + '</h3>';
-    h += '<p class="dm-meta">' + st.name + ' ' + st.elem + ' · ' + st.image + ' · ' + sj.strength
-      + ' · ' + mo.name + '월(' + mo.season + ')에 나서 계절 기운은 <b>' + sj.monthState + '</b></p>';
+    h += '<p class="dm-meta">' + st.image + ' · ' + sj.strength + ' (일간 세력 ' + Math.round(sj.ratio * 100)
+      + '%) · ' + mo.name + '월(' + mo.season + ') · 월령 ' + sj.monthState + '</p>';
     h += '<p class="dm-lead">' + dm.lead + '</p></div></div>';
     h += '<div class="prose">'
       + '<div class="para"><h4>타고난 힘</h4><p>' + st.strength + '</p></div>'
@@ -640,7 +641,7 @@
     /* ── ③ 월주 ── */
     h += '<section class="sec">';
     h += '<p class="sec-kicker">③ 월주로 읽는 일과 역할</p>';
-    h += '<h3 class="sec-title">' + mo.name + '월생 · ' + mo.season + '의 자리</h3>';
+    h += '<h3 class="sec-title">' + mo.name + '월(' + mo.hanja + ')에 태어난 사주 — ' + mo.season + '</h3>';
     h += '<p class="sec-lead">' + mo.scene + '입니다. 월주는 사회궁이라, 어떤 방식으로 일하고 어떤 역할을 맡는지가 여기서 나옵니다.</p>';
     h += '<div class="work-grid">'
       + '<div class="work-card"><p class="wk-lbl">일하는 방식 · 월간 ' + tg.month.stem + '</p><p>' + R.monthStem[tg.month.stem] + '</p></div>'
@@ -699,7 +700,8 @@
     h += '<p class="sec-kicker">⑤ 사주의 그릇과 나에게 필요한 기운</p>';
     h += '<h3 class="sec-title">' + sj.gyeok.name + ' · ' + sj.strength + '</h3>';
     h += '<div class="vessel-grid">';
-    h += '<div class="vcard"><p class="vc-lbl">격국 · 월지 본기 ' + S.BRANCHES[sj.gyeok.branch] + '</p>'
+    h += '<div class="vcard"><p class="vc-lbl">격국 · 월지 ' + S.BRANCHES[sj.gyeok.branch] + '(' + S.BR_HANJA[sj.gyeok.branch]
+      + ') 본기 ' + S.STEMS[sj.gyeok.mainStem] + '(' + S.ST_HANJA[sj.gyeok.mainStem] + ')</p>'
       + '<p class="vc-big">' + sj.gyeok.name + '</p><p class="vc-txt">' + R.gyeok[sj.gyeok.name] + '</p></div>';
     h += '<div class="vcard"><p class="vc-lbl">강약 · 일간 세력 ' + Math.round(sj.ratio * 100) + '%</p>'
       + '<p class="vc-big">' + sj.strength + '</p><p class="vc-txt">' + C.strengthNote[sj.strength] + '</p></div>';
@@ -711,14 +713,15 @@
       + '<span class="yc-use">' + yongRoleText(y, sj) + '</span></div>';
     h += '<div class="ychip is-hee el-' + ELEM_CLASS[y.hee] + '"><span class="yc-lbl">희신</span>'
       + '<span class="yc-han">' + han[y.hee] + '</span><span class="yc-nm">' + heeName + '</span>'
-      + '<span class="yc-use">' + yongName + '을 받쳐 주는 기운</span></div>';
+      + '<span class="yc-use">' + yongName + jpart(yongName, 'eul') + ' 받쳐 주는 기운</span></div>';
     h += '<div class="ychip is-gi el-' + ELEM_CLASS[y.gi] + '"><span class="yc-lbl">기신</span>'
       + '<span class="yc-han">' + han[y.gi] + '</span><span class="yc-nm">' + giName + '</span>'
-      + '<span class="yc-use">' + yongName + '을 꺾는 기운</span></div>';
+      + '<span class="yc-use">' + yongName + jpart(yongName, 'eul') + ' 꺾는 기운</span></div>';
     h += '</div>';
 
     h += '<p class="johu">' + R.johu[y.season] + ' 이 사주는 ' + sj.season + '에 태어나 조후로 <b>'
-      + el[y.johu] + '(' + han[y.johu] + ')</b>가 필요하고, 억부로는 <b>' + yongName + '</b>을 씁니다.</p>';
+      + el[y.johu] + '(' + han[y.johu] + ')</b>' + jpart(el[y.johu], 'i') + ' 필요하고, 억부로는 <b>' + yongName + '</b>'
+      + jpart(yongName, 'eul') + ' 씁니다.</p>';
 
     var go = R.elemGo[yongName];
     h += '<div class="go-card"><p class="go-kicker">' + yongName + ' 기운을 채우는 개운법</p>'
@@ -767,7 +770,7 @@
       + '<p class="db-desc">대운·세운·월운과 격국·용신을 함께 놓고 재물·인연·건강·직업의 시기와 순위를 뽑습니다. 지금 본 무료 풀이의 다음 단계입니다.</p>'
       + '<div class="db-acts">'
       + '<a class="btn btn-gold" href="' + ORDER.premium + '" target="_blank" rel="noopener">100쪽 정밀 분석지 <b>29,000원</b></a>'
-      + '<a class="btn btn-ghost" href="' + ORDER.newyear + '" target="_blank" rel="noopener">2027 신년운세 전체 <b>19,900원</b></a>'
+      + '<a class="btn btn-ghost" href="' + ORDER.newyear + '" target="_blank" rel="noopener">2027 신년운세 전체 받기 <b>19,900원</b></a>'
       + '</div></aside>';
 
     /* ── 2027 신년운세 ── */
@@ -775,7 +778,7 @@
     var yc = R.y2027[sj.dayStem];
     h += '<section class="sec sec-2027">';
     h += '<p class="sec-kicker">무료 맛보기 · 2027 신년운세</p>';
-    h += '<h3 class="sec-title">2027년 정미(丁未)년<br /><em>나에게는 ' + y27.stemTg + '의 해</em></h3>';
+    h += '<h3 class="sec-title">2027 정미(丁未)년<br /><em>나에게는 ' + y27.stemTg + '의 해</em></h3>';
     h += '<p class="sec-lead">세운의 천간 <b>정(丁)</b>은 나에게 <b>' + y27.stemTg + '</b>, 세운의 지지 <b>미(未)</b>는 <b>'
       + y27.branchTg + '</b>입니다. ' + C.year2027[sj.dayStem] + '</p>';
     h += '<div class="y27-grid">'
@@ -800,7 +803,7 @@
         + '</li>';
     });
     h += '</ol>';
-    h += '<p class="m27-foot">월운은 <b>' + yongName + '</b>을 기준으로 길흉을 갈랐습니다. 같은 달도 무슨 일을 하느냐에 따라 다르게 작동합니다.</p>';
+    h += '<p class="m27-foot">월운은 <b>' + yongName + '</b>' + jpart(yongName, 'eul') + ' 기준으로 길흉을 갈랐습니다. 같은 달도 무슨 일을 하느냐에 따라 다르게 작동합니다.</p>';
     h += '</section>';
 
     /* ── 요약 복사 ── */
