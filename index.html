@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="assets/style.css?v=20261218i" />
+<link rel="stylesheet" href="assets/style.css?v=20261218j" />
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -39,6 +39,18 @@
     </p>
 
     <form id="teaser" class="card form" novalidate>
+      <div class="saved-bar" id="saved-bar" hidden>
+        <span class="sb-dot" aria-hidden="true"></span>
+        <span class="sb-text">내 출생 정보: <b id="saved-summary">—</b></span>
+        <span class="sb-acts">
+          <span class="sb-sep" aria-hidden="true">·</span>
+          <button type="button" class="sb-btn sb-view" id="saved-view">풀이 보기</button>
+          <button type="button" class="sb-btn" id="saved-edit">다시 입력</button>
+          <span class="sb-sep" aria-hidden="true">/</span>
+          <button type="button" class="sb-btn sb-clear" id="saved-clear">지우기</button>
+        </span>
+      </div>
+
       <div class="field">
         <label for="f-name">이름 <span class="opt">(별명도 괜찮아요)</span></label>
         <input id="f-name" name="name" type="text" inputmode="text" autocomplete="nickname"
@@ -110,6 +122,7 @@
       <p id="form-error" class="form-error" role="alert" hidden></p>
 
       <button type="submit" class="btn btn-primary">내 사주 무료로 보기</button>
+      <button type="button" class="btn btn-example" id="btn-example">넣기 전에 예시 먼저 보기</button>
       <p class="fine">
         입력한 정보는 서버로 보내지 않고 이 브라우저에서만 계산합니다.<br />
         만세력 기준: 입춘 기준 년주 · 절기 기준 월주 · 60갑자 일주
@@ -156,6 +169,31 @@
 
   <!-- ───────────── 베스트 3종 ───────────── -->
   <section id="products" class="products">
+    <div class="card concern" id="concern">
+      <p class="concern-title">지금 가장 걸리는 고민은?</p>
+      <p class="concern-sub">고민에 맞는 분석지만 골라 바로 주문할 수 있습니다.</p>
+      <div class="chips">
+        <a class="chip" href="https://app.sajufactory.com/b/pakpok/order?p=newyear" target="_blank" rel="noopener">
+          <span class="chip-q">올해 흐름</span><span class="chip-arrow" aria-hidden="true">→</span><span class="chip-a">신년운세 <b>19,900원</b></span>
+        </a>
+        <a class="chip" href="https://app.sajufactory.com/b/pakpok/order?p=wealth" target="_blank" rel="noopener">
+          <span class="chip-q">돈·투자</span><span class="chip-arrow" aria-hidden="true">→</span><span class="chip-a">재물운 <b>19,000원</b></span>
+        </a>
+        <a class="chip" href="https://app.sajufactory.com/b/pakpok/order?p=compatibility" target="_blank" rel="noopener">
+          <span class="chip-q">연애·궁합</span><span class="chip-arrow" aria-hidden="true">→</span><span class="chip-a">궁합 <b>29,000원</b></span>
+        </a>
+        <a class="chip" href="https://app.sajufactory.com/b/pakpok/order?p=premium" target="_blank" rel="noopener">
+          <span class="chip-q">인생 전체</span><span class="chip-arrow" aria-hidden="true">→</span><span class="chip-a">정밀 사주 <b>29,000원</b></span>
+        </a>
+        <a class="chip" href="https://app.sajufactory.com/b/pakpok/order?p=ziwei" target="_blank" rel="noopener">
+          <span class="chip-q">자미두수</span><span class="chip-arrow" aria-hidden="true">→</span><span class="chip-a">자미두수 정밀 <b>14,900원</b></span>
+        </a>
+        <a class="chip" href="https://app.sajufactory.com/b/pakpok/order?p=qna" target="_blank" rel="noopener">
+          <span class="chip-q">질문 1개</span><span class="chip-arrow" aria-hidden="true">→</span><span class="chip-a">즉문즉설 <b>9,900원</b></span>
+        </a>
+      </div>
+    </div>
+
     <p class="kicker">많이 찾는 3종</p>
     <h2>내 사주를 제대로 보려면</h2>
     <p class="section-sub">가장 많이 주문하는 세 종만 먼저 골랐습니다. 전체 목록은 아래에서 볼 수 있습니다.</p>
@@ -216,6 +254,7 @@
 
   <footer class="foot">
     <p class="foot-brand"><span class="orb small" aria-hidden="true"></span> 팩폭사주</p>
+    <p class="calc-badge foot-badge"><span class="cb-mark" aria-hidden="true">✓</span>24절기·입춘 기준 세수 · 한국천문연구원(KARI) 음양력 테이블 적용</p>
     <p>분석지는 생년월일시를 바탕으로 계산한 명리 풀이입니다. 미래를 확정하거나 결과를 보장하지 않으며, 의료·법률·투자 등 중요한 결정을 대신하지 않습니다.</p>
     <p class="foot-links">
       <a href="https://app.sajufactory.com/legal/terms" target="_blank" rel="noopener">이용약관</a>
@@ -232,10 +271,10 @@
   <a class="btn btn-primary" id="sticky-btn" href="#top">무료 맛보기</a>
 </div>
 
-<script src="assets/sterms.js?v=20261218i"></script>
-<script src="assets/lunar.js?v=20261218i"></script>
-<script src="assets/engine.js?v=20261218i"></script>
-<script src="assets/content.js?v=20261218i"></script>
-<script src="assets/app.js?v=20261218i"></script>
+<script src="assets/sterms.js?v=20261218j"></script>
+<script src="assets/lunar.js?v=20261218j"></script>
+<script src="assets/engine.js?v=20261218j"></script>
+<script src="assets/content.js?v=20261218j"></script>
+<script src="assets/app.js?v=20261218j"></script>
 </body>
 </html>

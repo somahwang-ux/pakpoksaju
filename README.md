@@ -9,7 +9,7 @@
 ## 구조
 
 ```
-index.html            화면 전체 (히어로 → 무료 결과 → 미리보기 → 베스트 3종)
+index.html            화면 전체 (히어로 → 무료 결과 → 미리보기 → 고민별 맞춤 칩 → 베스트 3종)
 assets/style.css      다크 미드나잇 + 민트/라벤더 톤 (b/pakpok과 동일 팔레트)
 assets/sterms.js      24절기(12절) 입절 시각 데이터 1900~2040, KST
 assets/lunar.js       음력→양력 변환 데이터·계산 1900~2050 (한국천문연구원 음양력 기준, 외부 API 없음)
@@ -50,6 +50,13 @@ assets/app.js         폼 처리 · 결과 렌더 · 미리보기 탭 · 하단 
 
 ## 자주 고칠 곳
 
+- **예시 먼저 보기**: `assets/app.js` 의 `EXAMPLE_INPUT` (양력 1992-05-14 · 사시) 과 `index.html` 의 `#btn-example`.
+  예시 풀이는 `localStorage` 를 저장·덮어쓰지 않으며, 결과 상단에 `예시 풀이 보는 중 · 내 생년월일로 바꾸기` 배너가 뜹니다.
+- **출생 정보 저장**: 성공적으로 풀이를 본 입력(이름·성별·양/음력·연월일·시)은 `localStorage` 키 `pakpok.birth.v1` 에 저장되고,
+  재방문 시 입력칸 상단 `#saved-bar` (`내 출생 정보: 양력 1974.11.29 · 풀이 보기 · 다시 입력 / 지우기`)에 요약이 뜨며 입력칸이 미리 채워집니다.
+- **고민별 맞춤 분석지 칩**: `index.html` `#products` 상단 `#concern` 의 6개 `.chip` — 올해 흐름(newyear) · 돈·투자(wealth) ·
+  연애·궁합(compatibility) · 인생 전체(premium) · 자미두수(ziwei) · 질문 1개(qna) 주문 링크.
+- **요약 복사**: 결과의 `#share-btn` (`내 사주 요약 복사하기`) — 일주·오행·팩폭 한 줄·랜딩 링크를 클립보드에 복사(실패 시 텍스트 상자 표시).
 - **상품·가격·주문 링크**: `assets/app.js` 의 `ORDER` 객체와 `index.html` 의 `#products` 섹션
   - 2026-12-18 사주팩토리 상품 개편 기준 6종 — `https://app.sajufactory.com/b/pakpok`
     - 자미두수 정밀 분석지 `order?p=ziwei` (14,900원, 45쪽) — 미리보기 ③ 아래 `aside.preview-cta` 에서 주문으로 연결
