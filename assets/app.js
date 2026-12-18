@@ -70,6 +70,17 @@
 
   var lastView = null;
 
+  /* 받침에 맞춰 조사를 고릅니다: 화 → 를, 목 → 을 */
+  function jpart(word, kind) {
+    var w = String(word || '');
+    var code = w.charCodeAt(w.length - 1);
+    var final = (code - 0xAC00) % 28 !== 0;
+    if (kind === 'eul') return final ? '을' : '를';
+    if (kind === 'i') return final ? '이' : '가';
+    if (kind === 'eun') return final ? '은' : '는';
+    return final ? '과' : '와';
+  }
+
   /* 한국 표준시 기준 오늘 */
   function kstToday() {
     var parts = new Intl.DateTimeFormat('en-CA', {
