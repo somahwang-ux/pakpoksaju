@@ -394,7 +394,9 @@
 
   function scrollToResult() {
     resultEl.hidden = false;
-    var top = resultEl.getBoundingClientRect().top + window.pageYOffset - 12;
+    var head = document.querySelector('.top');
+    var gap = (head ? head.offsetHeight : 0) + 10;
+    var top = resultEl.getBoundingClientRect().top + window.pageYOffset - gap;
     window.scrollTo({ top: top, behavior: 'smooth' });
   }
 
@@ -627,7 +629,9 @@
     h += '<section class="sec">';
     h += '<p class="sec-kicker">① 나의 일간</p>';
     h += '<div class="dm-card el-' + ELEM_CLASS[sj.dayElem] + '">';
-    h += '<div class="dm-art">' + stemArt(sj.dayStem) + '<span class="dm-glyph">' + st.hanja + '</span></div>';
+    h += '<div class="dm-art">' + stemArt(sj.dayStem)
+      + '<span class="dm-tag">물상 · ' + st.image + '</span>'
+      + '<span class="dm-glyph">' + st.hanja + '</span></div>';
     h += '<div class="dm-body"><h3 class="dm-title">' + dm.title + '</h3>';
     h += '<p class="dm-meta">' + st.image + ' · ' + sj.strength + ' (일간 세력 ' + Math.round(sj.ratio * 100)
       + '%) · ' + mo.name + '월(' + mo.season + ') · 월령 ' + sj.monthState + '</p>';
