@@ -246,6 +246,21 @@
     return state.session && state.session.user ? state.session.user : null;
   }
 
+  function sessionInvalid(err) {
+    var m = String((err && (err.message || err.error)) || '');
+    var code = String((err && err.code) || '');
+    return code === 'PGRST301' || code === '401' || /JWT|jwt|invalid claim|expired|User from sub claim|not authenticated/i.test(m);
+  }
+
+  function dropSession() {
+    state.session = null;
+    state.profiles = [];
+    state.active = localProfile();
+    if (state.db) { try { state.db.auth.signOut(); } catch (e) {} }
+    updateAuthUI();
+    syncSaveBar();
+  }
+
   function loadProfiles() {
     var user = currentUser();
     if (!state.db || !user) {
@@ -263,6 +278,7 @@
         state.loading = false;
         state.loaded = true;
         if (res.error) {
+          if (sessionInvalid(res.error)) { dropSession(); state.error = null; return []; }
           state.error = friendlyDbError(res.error);
           state.profiles = [];
           return [];
@@ -272,6 +288,7 @@
       }, function (err) {
         state.loading = false;
         state.loaded = true;
+        if (sessionInvalid(err)) { dropSession(); state.error = null; return []; }
         state.error = friendlyDbError(err);
         state.profiles = [];
         return [];
