@@ -48,6 +48,34 @@ assets/app.js         폼 처리 · 결과 렌더 · 미리보기 탭 · 하단 
 > 태어난 시를 모르면 12:00 기준으로 년·월 경계를 판정합니다. 절입과 하루 이내로 붙은 경우 결과에
 > "절입 주의" 안내가 함께 나옵니다.
 
+## Phase 1 — 회원 · 내 보관함 · 오늘의 운세 (2026-12-19)
+
+| 화면 | 파일 | 내용 |
+| --- | --- | --- |
+| 상단 탭 | `index.html` `header.top` | 사주 풀이 · 오늘의 운세 · 내 보관함 · 심층 분석지 (해시 `#saju` `#today` `#vault` `#deep`) |
+| 로그인/가입 | `assets/phase1.js` | 이메일·비밀번호(Supabase Auth), 한글 오류 메시지, 6자 이상, 이메일 인증 없이 즉시 사용 |
+| 내 보관함 | `assets/phase1.js` | `public.pakpok_profiles` — 본인·배우자·자녀·지인 명식 저장/목록/대표 지정/수정/삭제, 클릭 시 사주·오늘의 운세 로드 |
+| 오늘의 운세 | `assets/today.js` | KST 오늘 60갑자 일진 + 일간 십성 + 일지·월지(년지·시지 포함) 삼합·반합·육합·충·형·파·해 + 용신/희신/기신 점수 |
+| 보관함 저장 바 | `assets/phase1.js` | 로그인 상태에서 무료 풀이를 보면 결과 위에 「내 보관함에 저장」 표시 (이미 있으면 「보관함에 있음」) |
+
+### Supabase
+- 프로젝트 `pakpok-saju-qa` (서울, `oxdsdxtmbouenwedqoxk`), 기존 QA/운영 테이블과 분리된 `public.pakpok_profiles` 만 사용합니다.
+- RLS: `auth.uid() = user_id` 로 SELECT/INSERT/UPDATE/DELETE 4개 정책. `grant usage on schema public` + `grant select,insert,update,delete on public.pakpok_profiles to authenticated` 명시.
+- Auth: Email provider 사용, **Confirm email OFF**(가입 즉시 로그인), Site URL `https://pakpoksaju.vercel.app`, Redirect URLs 에 Vercel·GitHub Pages 경로 등록.
+- 클라이언트는 `assets/supabase-config.js` 의 publishable 키(공개 키)만 사용합니다. **secret/service_role 키는 이 파일에 넣지 마세요.**
+
+### 컬럼 매핑 (명식 ↔ DB)
+| 화면 | DB |
+| --- | --- |
+| 양력/음력/음력윤달 | `calendar_type` (`solar` / `lunar` / `lunar-leap`), `is_leap_month` |
+| 생년월일 | `birth_year` `birth_month` `birth_day` |
+| 태어난 시 | `birth_hour` (시진 시작 시각 0·2·…·22, 모르면 NULL), `si_ji` (자~해) |
+| 관계·대표 | `relationship` (`본인`/`배우자`/`자녀`/`지인`), `is_primary` |
+
+### 라이브
+- Vercel: https://pakpoksaju.vercel.app (GitHub `main` 푸시 시 자동 배포)
+- GitHub Pages: https://somahwang-ux.github.io/pakpoksaju/
+
 ## 자주 고칠 곳
 
 - **예시 먼저 보기**: `assets/app.js` 의 `EXAMPLE_INPUT` (양력 1992-05-14 · 사시) 과 `index.html` 의 `#btn-example`.
