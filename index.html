@@ -14,20 +14,37 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="assets/style.css?v=20261218k" />
+<link rel="stylesheet" href="assets/style.css?v=20261219a" />
 </head>
-<body>
+<body data-view="saju">
 <div class="glow" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="#top">
-    <span class="orb" aria-hidden="true"></span>
-    <span>팩폭사주</span>
-  </a>
-  <a class="top-link" href="#products">분석지 전체 보기</a>
+  <div class="top-row">
+    <a class="brand" href="#top" id="brand-link">
+      <span class="orb" aria-hidden="true"></span>
+      <span>팩폭사주</span>
+    </a>
+    <div class="top-actions">
+      <button type="button" class="top-login" id="auth-open">로그인</button>
+      <span class="auth-badge" id="auth-badge" hidden title="로그인 중">
+        <span class="ab-dot" aria-hidden="true"></span>
+        <span class="ab-email" id="auth-badge-email">—</span>
+      </span>
+      <button type="button" class="top-logout" id="auth-logout" hidden>로그아웃</button>
+    </div>
+  </div>
+  <nav class="main-nav" id="main-nav" role="tablist" aria-label="팩폭사주 주요 메뉴">
+    <button type="button" class="nav-tab is-on" role="tab" data-view="saju" aria-selected="true" aria-controls="view-saju">사주 풀이</button>
+    <button type="button" class="nav-tab" role="tab" data-view="today" aria-selected="false" aria-controls="view-today">오늘의 운세</button>
+    <button type="button" class="nav-tab" role="tab" data-view="vault" aria-selected="false" aria-controls="view-vault">내 보관함</button>
+    <button type="button" class="nav-tab" role="tab" data-view="deep" aria-selected="false" aria-controls="view-deep">심층 분석지</button>
+  </nav>
 </header>
 
 <main id="top">
+
+<div class="view" id="view-saju" data-view="saju">
 
   <!-- ───────────── HERO / 무료 맛보기 폼 ───────────── -->
   <section class="hero">
@@ -132,6 +149,30 @@
 
   <!-- ───────────── 무료 결과 ───────────── -->
   <section id="result" class="result" hidden aria-live="polite"></section>
+
+</div>
+
+<!-- ───────────── 오늘의 운세 ───────────── -->
+<section class="view tv-view" id="view-today" data-view="today" hidden aria-labelledby="tv-title">
+  <div class="tv-wrap">
+    <p class="kicker">매일 바뀌는 오늘의 기운</p>
+    <h1 class="tv-title" id="tv-title">오늘의 운세</h1>
+    <p class="section-sub">한국 표준시(KST) 오늘 날짜의 60갑자 일진과, 내 명식의 일간·일지·월지가 만나는 지점을 계산합니다.</p>
+    <div id="today-body" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ───────────── 내 보관함 ───────────── -->
+<section class="view vault-view" id="view-vault" data-view="vault" hidden aria-labelledby="vault-title">
+  <div class="vault-wrap">
+    <p class="kicker">클라우드 보관함</p>
+    <h1 class="tv-title" id="vault-title">내 보관함</h1>
+    <p class="section-sub">내 명식과 가족·지인의 명식을 저장해 두고, 클릭 한 번으로 사주 풀이와 오늘의 운세를 불러옵니다.</p>
+    <div id="vault-body" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="view" id="view-deep" data-view="deep" hidden>
 
   <!-- ───────────── 분석지 미리보기 ───────────── -->
   <section id="preview" class="preview">
@@ -252,6 +293,8 @@
     </div>
   </section>
 
+</div>
+
   <footer class="foot">
     <p class="foot-brand"><span class="orb small" aria-hidden="true"></span> 팩폭사주</p>
     <p class="calc-badge foot-badge"><span class="cb-mark" aria-hidden="true">✓</span>24절기·입춘 기준 세수 · 한국천문연구원(KARI) 음양력 테이블 적용</p>
@@ -272,7 +315,7 @@
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sm-title">
     <h2 class="sm-title" id="sm-title">내 보관함에 저장할까요?</h2>
     <p class="sm-who" id="sm-who">—</p>
-    <p class="sm-desc">저장하면 다음에 「내 보관함」에서 저장한 사주를 바로 꺼내 볼 수 있습니다. 이 브라우저에만 보관됩니다.</p>
+    <p class="sm-desc">저장하면 다음에 「내 보관함」에서 저장한 사주를 바로 꺼내 볼 수 있습니다. 로그인한 상태라면 내 계정의 클라우드 보관함에도 함께 저장됩니다.</p>
     <p class="sm-desc">「저장 안 하고 보기」를 고르면 이 브라우저에 아무것도 남지 않고, 화면 맨 위의 「지우기」를 누르거나 브라우저 기록을 지우면 함께 사라집니다.</p>
     <div class="sm-acts">
       <button type="button" class="btn btn-plain" id="sm-nosave">저장 안 하고 보기</button>
@@ -281,16 +324,122 @@
   </div>
 </div>
 
+<!-- 회원 로그인 / 가입 모달 -->
+<div class="modal" id="auth-modal" hidden>
+  <div class="modal-back" data-auth-close aria-hidden="true"></div>
+  <div class="modal-card auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <button type="button" class="modal-x" data-auth-close aria-label="닫기">×</button>
+    <h2 class="sm-title" id="auth-title">회원 로그인</h2>
+    <p class="auth-sub" id="auth-sub">이메일과 비밀번호로 로그인하면 내 보관함이 기기 사이에 그대로 이어집니다.</p>
+    <div class="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입">
+      <button type="button" class="auth-tab is-on" data-mode="login" role="tab" aria-selected="true">로그인</button>
+      <button type="button" class="auth-tab" data-mode="signup" role="tab" aria-selected="false">회원가입</button>
+    </div>
+    <form id="auth-form" novalidate>
+      <div class="field">
+        <label for="auth-email">이메일</label>
+        <input id="auth-email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="80" />
+      </div>
+      <div class="field">
+        <label for="auth-password">비밀번호 <span class="opt" id="auth-pw-hint">6자 이상</span></label>
+        <input id="auth-password" type="password" autocomplete="current-password" placeholder="비밀번호 6자 이상" maxlength="72" />
+      </div>
+      <div class="field" id="auth-pw2-field" hidden>
+        <label for="auth-password2">비밀번호 확인</label>
+        <input id="auth-password2" type="password" autocomplete="new-password" placeholder="비밀번호 한 번 더" maxlength="72" />
+      </div>
+      <p class="form-error" id="auth-error" role="alert" hidden></p>
+      <p class="auth-note" id="auth-note" role="status" hidden></p>
+      <button type="submit" class="btn btn-primary" id="auth-submit">로그인</button>
+    </form>
+    <p class="auth-foot">비밀번호는 6자 이상이어야 합니다. 이메일 인증 없이 바로 가입·로그인됩니다.</p>
+  </div>
+</div>
+
+<!-- 보관함 명식 추가 / 수정 모달 -->
+<div class="modal" id="profile-modal" hidden>
+  <div class="modal-back" data-profile-close aria-hidden="true"></div>
+  <div class="modal-card pf-modal-card" role="dialog" aria-modal="true" aria-labelledby="pf-title">
+    <button type="button" class="modal-x" data-profile-close aria-label="닫기">×</button>
+    <h2 class="sm-title" id="pf-title">보관함에 명식 추가</h2>
+    <form id="profile-form" novalidate>
+      <div class="field">
+        <label for="pf-name">이름 <span class="opt">(별명도 괜찮아요)</span></label>
+        <input id="pf-name" type="text" maxlength="20" placeholder="보관함에 표시할 이름" />
+      </div>
+      <div class="field">
+        <label for="pf-rel">관계</label>
+        <select id="pf-rel">
+          <option value="본인">본인</option>
+          <option value="배우자">배우자</option>
+          <option value="자녀">자녀</option>
+          <option value="지인">지인</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="label">성별 <span class="opt">(선택)</span></span>
+        <div class="seg" role="radiogroup" aria-label="성별">
+          <label><input type="radio" name="pf-gender" value="f" /><span>여성</span></label>
+          <label><input type="radio" name="pf-gender" value="m" /><span>남성</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">생년월일 기준</span>
+        <div class="seg seg-3" role="radiogroup" aria-label="생년월일 기준">
+          <label><input type="radio" name="pf-cal" value="solar" checked /><span>양력</span></label>
+          <label><input type="radio" name="pf-cal" value="lunar" /><span>음력(평달)</span></label>
+          <label><input type="radio" name="pf-cal" value="lunar-leap" /><span>음력(윤달)</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">생년월일</span>
+        <div class="date-inputs" id="pf-date-group">
+          <label class="di di-y"><input id="pf-year" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="태어난 해 네 자리" /><span class="di-u">년</span></label>
+          <label class="di di-m"><input id="pf-month" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="태어난 달 두 자리" /><span class="di-u">월</span></label>
+          <label class="di di-d"><input id="pf-day" type="text" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="태어난 날 두 자리" /><span class="di-u">일</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pf-time">태어난 시</label>
+        <select id="pf-time">
+          <option value="-1" selected>태어난 시간을 몰라요</option>
+          <option value="0">자시 · 23:00~00:59</option>
+          <option value="1">축시 · 01:00~02:59</option>
+          <option value="2">인시 · 03:00~04:59</option>
+          <option value="3">묘시 · 05:00~06:59</option>
+          <option value="4">진시 · 07:00~08:59</option>
+          <option value="5">사시 · 09:00~10:59</option>
+          <option value="6">오시 · 11:00~12:59</option>
+          <option value="7">미시 · 13:00~14:59</option>
+          <option value="8">신시 · 15:00~16:59</option>
+          <option value="9">유시 · 17:00~18:59</option>
+          <option value="10">술시 · 19:00~20:59</option>
+          <option value="11">해시 · 21:00~22:59</option>
+        </select>
+      </div>
+      <p class="form-error" id="pf-error" role="alert" hidden></p>
+      <div class="sm-acts">
+        <button type="button" class="btn btn-plain" data-profile-close>취소</button>
+        <button type="submit" class="btn btn-primary" id="pf-submit">보관함에 저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="sticky" id="sticky" hidden>
   <span class="sticky-txt" id="sticky-txt">30초면 무료로 보여 드립니다</span>
   <a class="btn btn-primary" id="sticky-btn" href="#top">무료 맛보기</a>
 </div>
 
-<script src="assets/sterms.js?v=20261218k"></script>
-<script src="assets/lunar.js?v=20261218k"></script>
-<script src="assets/engine.js?v=20261218k"></script>
-<script src="assets/content.js?v=20261218k"></script>
-<script src="assets/reading.js?v=20261218k"></script>
-<script src="assets/app.js?v=20261218k"></script>
+<script src="assets/sterms.js?v=20261219a"></script>
+<script src="assets/lunar.js?v=20261219a"></script>
+<script src="assets/engine.js?v=20261219a"></script>
+<script src="assets/content.js?v=20261219a"></script>
+<script src="assets/reading.js?v=20261219a"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase-config.js?v=20261219a"></script>
+<script src="assets/today.js?v=20261219a"></script>
+<script src="assets/app.js?v=20261219a"></script>
+<script src="assets/phase1.js?v=20261219a"></script>
 </body>
 </html>

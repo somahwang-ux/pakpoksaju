@@ -347,6 +347,7 @@
   global.Saju = {
     compute: computeSaju,
     todayIljin: todayIljin,
+    jdn: jdn,
     tenGodOfElem: tenGodOfElem,
     STEMS: STEMS, BRANCHES: BRANCHES, ST_HANJA: ST_HANJA, BR_HANJA: BR_HANJA,
     ELEMS: ELEMS, ELEM_HANJA: ELEM_HANJA,

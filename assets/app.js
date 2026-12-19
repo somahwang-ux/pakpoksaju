@@ -1040,4 +1040,18 @@
     applyInputToForm(saved);
     refreshSavedBar();
   })();
+
+  /* ───────── Phase 1(회원·보관함·오늘의 운세)에서 쓰는 공개 핸들 ───────── */
+  window.PakpokApp = {
+    runInput: runInput,
+    applyInputToForm: applyInputToForm,
+    loadSaved: loadSaved,
+    normalizeSaved: normalizeSaved,
+    formatSavedSummary: formatSavedSummary,
+    refreshSavedBar: refreshSavedBar,
+    validateInput: validateInput,
+    kstToday: kstToday,
+    todayIljin: function () { return todayIljin; },
+    scrollToResult: scrollToResult
+  };
 })();
