@@ -237,8 +237,8 @@
     });
     if (prim) return prim;
     if (first) return first;
-    if (want && !want.id) return want;
-    return localProfile();
+    var loc = localProfile();
+    return loc;
   }
 
   /* ───────── Supabase 데이터 ───────── */
@@ -858,11 +858,11 @@
     var today = kstToday();
     var t = TF.iljinOf(today);
     var list = candidates();
-    var active = state.active || (list.length ? list[0] : null);
+    var active = pickActive();
     if (active && active.id) {
       var found = null;
       state.profiles.forEach(function (p) { if (p.id === active.id) found = p; });
-      if (found) active = found;
+      active = found;
     }
     state.active = active;
 
@@ -905,7 +905,7 @@
         var arr = a.relsByPalace[pal] || [];
         if (!arr.length) return;
         any = true;
-        h += '<div class="rel-row"><p class="rr-pal">' + TF.PALACE[pal].name
+        h += '<div class="rel-row"><p class="rr-pal">' + TF.PALACE[pal].name + ' '
           + '<span>' + TF.PALACE[pal].sub + '</span></p>' + relChips(arr) + '</div>';
       });
       if (!any) h += '<p class="tf-none">오늘 일진과 내 일지·월지·년지 사이에는 합·충·형·파·해가 없습니다. 잔잔하게 흐르는 하루입니다.</p>';
