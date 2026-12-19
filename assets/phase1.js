@@ -1119,16 +1119,32 @@
     });
     db.auth.getSession().then(function (res) {
       state.session = (res && res.data && res.data.session) || null;
-      updateAuthUI();
-      state.active = pickActive();
-      if (state.session) {
+      if (!state.session) {
+        updateAuthUI();
+        state.active = localProfile();
+        renderVault();
+        return;
+      }
+      /* 저장된 세션이 실제로 유효한 계정인지 확인합니다(계정 삭제·차단·만료 대비) */
+      return db.auth.getUser().then(function (u) {
+        if (!u || u.error || !u.data || !u.data.user) {
+          state.error = null;
+          dropSession();
+          renderVault();
+          renderTodayIfShown();
+          return;
+        }
+        state.session = { user: u.data.user };
+        updateAuthUI();
         return loadProfiles().then(function () {
           state.active = pickActive();
           storeActive(state.active);
           renderVault(); renderTodayIfShown(); syncSaveBar();
         });
-      }
-      renderVault();
+      }, function () {
+        dropSession();
+        renderVault();
+      });
     }, function () {
       updateAuthUI();
       renderVault();
