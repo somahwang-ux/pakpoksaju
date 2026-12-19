@@ -575,10 +575,7 @@
         + '<p class="pf-foot">지금은 이 브라우저에만 저장되어 있습니다. 로그인하면 클라우드 보관함으로 옮겨 드립니다.</p>'
         + '</div>';
     } else {
-      h += '<div class="vault-empty card">'
-        + '<p>아직 입력해 둔 명식이 없습니다. 「사주 풀이」에서 생년월일을 넣으면 여기에도 남습니다.</p>'
-        + '<button type="button" class="btn btn-primary" id="vault-goto-saju">사주 풀이로 가기</button>'
-        + '</div>';
+      /* 비회원 + 저장 명식 없음: 위 로그인 안내 카드로 충분합니다 */
     }
 
     vaultBody.innerHTML = h;
